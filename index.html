@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Sneakylinks — Hostels & Gadgets</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4fbff;
+    --panel:#ffffff;
+    --muted:#6b7f88;
+    --text:#05232b;
+    --primary:#007ea7;
+    --accent:#00d5c3;
+    --glass: rgba(255,255,255,0.75);
+    --card:#ffffff;
+    --radius:12px;
+    --shadow: 0 10px 30px rgba(2,12,20,0.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;background:linear-gradient(180deg,#e9f8ff,#f4fbff);color:var(--text);-webkit-font-smoothing:antialiased;touch-action:manipulation}
+  a{color:inherit;text-decoration:none}
+
+  .header{background:linear-gradient(90deg,rgba(0,126,167,0.06),rgba(0,213,195,0.04));backdrop-filter:blur(4px);border-bottom:1px solid rgba(2,12,20,0.04);position:sticky;top:0;z-index:1200}
+  .header-inner{max-width:1200px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--primary));display:grid;place-items:center;font-weight:800;color:#012f33}
+  .brand h1{margin:0;font-family:Poppins, sans-serif;font-size:18px}
+  .nav{display:flex;gap:8px;align-items:center}
+
+  .hero{max-width:1200px;margin:20px auto;padding:28px 18px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+  .hero-left{max-width:720px}
+  .hero h2{margin:0;font-size:28px;font-family:Poppins, sans-serif;color:var(--text)}
+  .hero p{color:var(--muted);margin:8px 0 16px}
+  .hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+  .btn-primary{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff}
+  .btn-ghost{background:transparent;border:1px solid rgba(2,12,20,0.06);color:var(--primary)}
+
+  .container{max-width:1200px;margin:0 auto;padding:0 18px 64px}
+  .controls{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;gap:12px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{padding:8px 12px;border-radius:10px;background:#fff;border:1px solid rgba(2,12,20,0.03);cursor:pointer;color:var(--primary);font-weight:700}
+  .tab.active{background:linear-gradient(90deg, rgba(0,126,167,0.12), rgba(0,213,195,0.08));color:var(--text);box-shadow:var(--shadow)}
+
+  .search input{padding:10px 12px;border-radius:10px;border:1px solid rgba(2,12,20,0.06);background:#fff;min-width:220px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+  .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(2,12,20,0.04);box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .imgwrap{position:relative;background:#eaf8f9;cursor:pointer}
+  .imgwrap img{width:100%;height:220px;object-fit:cover;display:block}
+  .card-body{padding:12px}
+  .title{font-weight:800;font-size:16px}
+  .spec{color:var(--muted);font-size:13px;margin-top:8px;min-height:40px}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .price{font-weight:900;color:var(--primary)}
+
+  .request{margin-top:22px;padding:14px;border-radius:12px;background:#fff;border:1px solid rgba(2,12,20,0.04);box-shadow:var(--shadow)}
+  .request h3{margin:0 0 8px}
+  .request input, .request textarea, .request select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(2,12,20,0.06);margin-top:8px}
+
+  .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,12,20,0.45);backdrop-filter:blur(4px);z-index:2200;padding:12px}
+  .modal{width:100%;max-width:920px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(2,12,20,0.06);box-shadow:0 30px 80px rgba(2,12,20,0.12);color:var(--text);display:flex;flex-direction:column}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(2,12,20,0.04)}
+  .modal-title{font-weight:800;color:var(--text)}
+  .modal-actions{display:flex;gap:8px;align-items:center}
+  .close-btn{width:44px;height:44px;border-radius:10px;border:none;background:linear-gradient(90deg,#ffffff,#dff9f6);color:var(--primary);font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(0,126,167,0.08)}
+
+  .view-body{display:flex;flex-direction:column;padding:12px}
+  .view-main{width:100%;height:60vh;object-fit:cover;border-radius:8px}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .thumbs img{width:100%;height:72px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;opacity:.9}
+  .thumbs img.active{border-color:var(--accent);opacity:1}
+
+  .booking-body{display:grid;grid-template-columns:1fr 360px;gap:14px;padding:12px}
+  .booking-gallery img{width:100%;height:380px;object-fit:cover;border-radius:8px}
+  .booking-info{display:flex;flex-direction:column;gap:8px;padding:6px}
+  .booking-info label{font-size:13px;color:var(--muted)}
+  .booking-info input, .booking-info textarea, .booking-info select{padding:10px;border-radius:8px;border:1px solid rgba(2,12,20,0.06);background:#fff}
+  .booking-send{margin-top:8px;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),#8ff1e1);font-weight:800;color:#012;cursor:pointer}
+
+  .drag-handle{cursor:grab;padding:6px 8px;border-radius:8px;background:linear-gradient(90deg,#f1ffff,#f8fffd);border:1px solid rgba(2,12,20,0.04);display:inline-block;font-weight:700;color:var(--primary)}
+
+  .admin-area{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#f7ffff;border:1px solid rgba(2,12,20,0.04)}
+  .admin-area input[type=file]{display:inline-block}
+
+  @media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} .booking-body{grid-template-columns:1fr;gap:8px} .booking-gallery img{height:260px} }
+  @media (max-width:680px){ .grid{grid-template-columns:1fr} .imgwrap img{height:180px} .view-main{height:50vh} }
+</style>
+</head>
+<body>
+
+<header class="header"><div class="header-inner"><div class="brand" id="brandTap"><div class="logo" id="logo">SL</div><div><h1>Sneakylinks</h1><div style="font-size:12px;color:var(--muted)">Hostels & Gadgets</div></div></div><div class="nav"><div style="font-weight:800;background:linear-gradient(90deg,var(--primary),var(--accent));padding:8px 12px;border-radius:10px;color:#fff">WhatsApp Orders</div><div style="color:var(--muted);margin-left:10px;font-size:13px">0597053192 • 0594708232 • 0594438054</div></div></div></header>
+
+<section class="hero"><div class="hero-left"><h2>Fresh hostels & premium gadgets — book via WhatsApp</h2><p>Professional listings with clear specs and gallery. Tap View to see images, Book to send booking details directly to WhatsApp.</p><div class="actions"><button class="btn-primary" onclick="filterType('hostel')">Hostels</button><button class="btn-ghost" onclick="filterType('gadget')">Gadgets</button></div></div></section>
+
+<main class="container">
+  <div class="controls"><div class="tabs"><button class="tab active" data-filter="all" onclick="setTab(this)">All</button><button class="tab" data-filter="hostel" onclick="setTab(this)">Hostels</button><button class="tab" data-filter="gadget" onclick="setTab(this)">Gadgets</button></div><div class="search"><input id="searchInput" placeholder="Search by name, spec, price..." oninput="applyFilters()"></div></div>
+
+  <section id="products"><div class="grid" id="grid"></div></section>
+
+  <section class="request" id="requestSection">
+    <h3>Request a product</h3>
+    <input id="reqName" placeholder="Your name">
+    <input id="reqPhone" placeholder="Telephone">
+    <input id="reqLocation" placeholder="Location">
+    <textarea id="reqDescription" rows="3" placeholder="Describe the hostel or gadget you want"></textarea>
+    <select id="reqWa"><option value="0597053192">0597053192</option><option value="0594708232">0594708232</option><option value="0594438054">0594438054</option></select>
+    <button class="booking-send" onclick="sendRequest()">Send request via WhatsApp</button>
+  </section>
+</main>
+
+<div class="overlay" id="viewOverlay"><div class="modal" id="viewModal"><div class="modal-head"><div class="modal-title" id="viewTitle">Photos</div><div class="modal-actions"><button class="close-btn" id="viewClose">Close</button></div></div><div class="view-body"><img id="viewMain" class="view-main" src=""><div class="thumbs" id="viewThumbs"></div></div></div></div>
+
+<div class="overlay" id="bookingOverlay"><div class="modal" id="bookingModal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="drag-handle" id="dragHandle">Move</span><strong style="margin-left:8px" id="bookingTitle">Booking</strong></div><div class="modal-actions"><button class="close-btn" id="bookingClose">Close</button></div></div><div class="booking-body"><div class="booking-gallery"><img id="bookingMain" src="" alt=""></div><div class="booking-info"><label>Price</label><input id="bookingPrice" readonly><label>Specifications</label><textarea id="bookingSpecs" rows="4" readonly></textarea><label>Your name</label><input id="bookName"><label>Telephone</label><input id="bookPhone"><label>Location</label><input id="bookLocation"><label>Send to WhatsApp</label><select id="bookWa"><option value="0597053192">0597053192</option><option value="0594708232">0594708232</option><option value="0594438054">0594438054</option></select><button class="booking-send" id="bookingSend">Send Booking via WhatsApp</button>
+
+<div class="admin-area" id="adminArea">
+  <h4>Admin: Edit product</h4>
+  <label>Title</label><input id="adminTitle">
+  <label>Price</label><input id="adminPrice">
+  <label>Specs</label><textarea id="adminSpecs" rows="3"></textarea>
+  <div class="file-row"><input id="imgUrl0" placeholder="Image 1 URL"><input type="file" id="imgFile0" accept="image/*"></div>
+  <div class="file-row"><input id="imgUrl1" placeholder="Image 2 URL"><input type="file" id="imgFile1" accept="image/*"></div>
+  <div class="file-row"><input id="imgUrl2" placeholder="Image 3 URL"><input type="file" id="imgFile2" accept="image/*"></div>
+  <div class="file-row"><input id="imgUrl3" placeholder="Image 4 URL"><input type="file" id="imgFile3" accept="image/*"></div>
+  <button class="booking-send" id="saveAdmin">Save changes</button>
+</div>
+
+</div></div></div></div>
+
+<div class="admin-badge" id="adminBadge" style="display:none">Admin</div>
+<footer style="text-align:center;padding:28px;color:var(--muted)">© Sneakylinks — Professional e‑commerce layout • Fresh theme</footer>
+
+<script>
+(function(){ let lastTouch=0; document.addEventListener('touchend', function(e){ const now=Date.now(); if(now-lastTouch<=300){ e.preventDefault(); } lastTouch=now; }, {passive:false}); document.addEventListener('dblclick', e=>e.preventDefault()); })();
+
+const LS = 'sneakylinks_pro_products_v1';
+const defaultProducts = (()=>{
+  const hostels = [...Array(10)].map((_,i)=>({
+    id:'hostel-'+(i+1), type:'hostel',
+    name:['Palm Court Studio','Cedar View Annex','Blue Haven Loft','Sunset Residences','Aqua Ridge Flats','Harbor House','Maple Grove','Coral Court','Vista Point','Campus Edge'][i],
+    price:['GH₵ 950/month','GH₵ 1,200/month','GH₵ 1,450/month','GH₵ 1,100/month','GH₵ 1,350/month','GH₵ 900/month','GH₵ 1,600/month','GH₵ 800/month','GH₵ 1,700/month','GH₵ 1,000/month'][i],
+    specs:['Studio • Wi‑Fi • Near Campus','1‑Bedroom • AC • Secure','Loft • Balcony • Water','Single • Furnished • Shops','2‑Bedroom • Kitchen • Parking','Shared • Wi‑Fi • Transport','2‑Bedroom • AC • Balcony','Single • Near Uni','3‑Bedroom • Furnished','Studio • Security'][i],
+    images:[`https://picsum.photos/seed/hostel${i+1}a/1200/800`,`https://picsum.photos/seed/hostel${i+1}b/1200/800`,`https://picsum.photos/seed/hostel${i+1}c/1200/800`,`https://picsum.photos/seed/hostel${i+1}d/1200/800`]
+  }));
+  const gadgets = [...Array(10)].map((_,i)=>({
+    id:'gadget-'+(i+1), type:'gadget',
+    name:['NeoPhone X','AeroBook 14','Tablite 10','Pulse Watch','EchoBuds Pro','Lumix Z24','BassBox Mini','GameSphere S','SkyFly Drone','ColorJet 310'][i],
+    price:['GH₵ 3,200','GH₵ 5,800','GH₵ 2,100','GH₵ 950','GH₵ 600','GH₵ 4,200','GH₵ 720','GH₵ 3,900','GH₵ 2,850','GH₵ 1,150'][i],
+    specs:['128GB • 5G','i5 • 16GB • 512GB','10” • 64GB','Waterproof • 7-day','ANC • Wireless','24MP • 4K','Bluetooth • Bass','1TB • 4K HDR','1080p • GPS Hold','Wireless • Color'][i],
+    images:[`https://picsum.photos/seed/gadget${i+1}a/1200/800`,`https://picsum.photos/seed/gadget${i+1}b/1200/800`,`https://picsum.photos/seed/gadget${i+1}c/1200/800`,`https://picsum.photos/seed/gadget${i+1}d/1200/800`]
+  }));
+  return [...hostels, ...gadgets];
+})();
+
+let products = JSON.parse(localStorage.getItem(LS) || 'null') || defaultProducts;
+let adminMode = false;
+const grid = document.getElementById('grid');
+function renderGrid(){ grid.innerHTML=''; products.forEach(p=>{ const card=document.createElement('div'); card.className='card'; card.dataset.id=p.id; card.innerHTML=`<div class="imgwrap"><img src="${p.images[0]}" alt="${p.name}" loading="lazy"></div><div class="card-body"><div class="title">${p.name}</div><div class="spec">${p.specs}</div><div class="row"><div class="price">${p.price}</div><div class="actions"><button class="btn-ghost" onclick="openView('${p.id}')">View</button><button class="btn-primary" onclick="openBooking('${p.id}')">Book</button></div></div></div>`; card.querySelector('.imgwrap').addEventListener('click', ()=> openView(p.id)); grid.appendChild(card); }); applyFilters(); }
+renderGrid();
+
+function setTab(btn){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); applyFilters(); }
+function filterType(type){ const btn=document.querySelector(`.tab[data-filter="${type}"]`); if(btn) setTab(btn); }
+function applyFilters(){ const q=document.getElementById('searchInput').value.trim().toLowerCase(); const active=document.querySelector('.tab.active').dataset.filter; document.querySelectorAll('.card').forEach(card=>{ const id=card.dataset.id; const p=products.find(x=>x.id===id); let show=true; if(active!=='all' && p.type!==active) show=false; if(q){ const hay=(p.name+' '+p.specs+' '+p.price).toLowerCase(); if(!hay.includes(q)) show=false; } card.style.display=show?'flex':'none'; }); }
+
+// View modal
+const viewOverlay = document.getElementById('viewOverlay'), viewMain = document.getElementById('viewMain'), viewThumbs = document.getElementById('viewThumbs'), viewClose = document.getElementById('viewClose'), viewTitle = document.getElementById('viewTitle');
+let viewState = {id:null, idx:0};
+function openView(id){ const p=products.find(x=>x.id===id); if(!p) return; viewState.id=id; viewTitle.textContent=p.name; viewThumbs.innerHTML=''; (p.images||[]).slice(0,4).forEach((s,i)=>{ const im=document.createElement('img'); im.src=s; im.alt='t'+i; if(i===0) im.classList.add('active'); im.addEventListener('click', ()=> setView(i)); viewThumbs.appendChild(im); }); setView(0); viewOverlay.style.display='flex'; viewClose.focus(); }
+function setView(i){ const p=products.find(x=>x.id===viewState.id); if(!p) return; viewState.idx=i; viewMain.src = p.images && p.images[i] ? p.images[i] : p.images[0]; Array.from(viewThumbs.querySelectorAll('img')).forEach((t,idx)=> t.classList.toggle('active', idx===i)); }
+viewClose.addEventListener('click', ()=> viewOverlay.style.display='none'); viewOverlay.addEventListener('click', e=>{ if(e.target===viewOverlay) viewOverlay.style.display='none'; });
+
+// Booking modal
+const bookingOverlay = document.getElementById('bookingOverlay'), bookingModal = document.getElementById('bookingModal'), bookingTitle = document.getElementById('bookingTitle'), bookingMain = document.getElementById('bookingMain'), bookingThumbs = document.getElementById('bookingThumbs'), bookingPrice = document.getElementById('bookingPrice'), bookingSpecs = document.getElementById('bookingSpecs'), bookingClose = document.getElementById('bookingClose'), bookingSend = document.getElementById('bookingSend'), adminArea = document.getElementById('adminArea');
+let bookingState = {id:null, idx:0};
+function openBooking(id){ const p=products.find(x=>x.id===id); if(!p) return; bookingState.id=id; bookingTitle.textContent=p.name; bookingPrice.value=p.price||''; bookingSpecs.value=p.specs||''; bookingThumbs && (bookingThumbs.innerHTML=''); (p.images||[]).slice(0,4).forEach((s,i)=>{ if(!bookingThumbs) return; const im=document.createElement('img'); im.src=s; im.alt='b'+i; if(i===0) im.classList.add('active'); im.addEventListener('click', ()=> setBooking(i)); bookingThumbs.appendChild(im); }); setBooking(0); bookingOverlay.style.display='flex'; adminArea.style.display = adminMode ? 'block' : 'none'; bookingClose.focus(); }
+function setBooking(i){ const p=products.find(x=>x.id===bookingState.id); if(!p) return; bookingState.idx=i; bookingMain.src = p.images && p.images[i] ? p.images[i] : p.images[0]; Array.from(bookingThumbs.querySelectorAll('img')).forEach((t,idx)=> t.classList.toggle('active', idx===i)); }
+bookingClose.addEventListener('click', ()=> bookingOverlay.style.display='none'); bookingOverlay.addEventListener('click', e=>{ if(e.target===bookingOverlay) bookingOverlay.style.display='none'; });
+
+// swipe support view & booking
+(function(){ let sx=0; viewMain.addEventListener('touchstart', e=> sx = e.touches[0].clientX, {passive:true}); viewMain.addEventListener('touchend', e=>{ const ex=e.changedTouches[0].clientX; const dx=ex-sx; const p=products.find(x=>x.id===viewState.id); if(!p) return; const n=p.images.length; if(Math.abs(dx)>40){ if(dx<0) viewState.idx=(viewState.idx+1)%n; else viewState.idx=(viewState.idx-1+n)%n; setView(viewState.idx); } }, {passive:true}); bookingMain.addEventListener('touchstart', e=> sx = e.touches[0].clientX, {passive:true}); bookingMain.addEventListener('touchend', e=>{ const ex=e.changedTouches[0].clientX; const dx=ex-sx; const p=products.find(x=>x.id===bookingState.id); if(!p) return; const n=p.images.length; if(Math.abs(dx)>40){ if(dx<0) bookingState.idx=(bookingState.idx+1)%n; else bookingState.idx=(bookingState.idx-1+n)%n; setBooking(bookingState.idx); } }, {passive:true}); })();
+
+// draggable booking modal
+(function(){ const handle = document.getElementById('dragHandle'); let dragging=false, startX=0, startY=0, origLeft=0, origTop=0; handle.addEventListener('mousedown', start); handle.addEventListener('touchstart', start, {passive:false}); function start(e){ e.preventDefault(); dragging=true; const rect = bookingModal.getBoundingClientRect(); origLeft = rect.left; origTop = rect.top; startX = (e.touches ? e.touches[0].clientX : e.clientX); startY = (e.touches ? e.touches[0].clientY : e.clientY); document.addEventListener('mousemove', move); document.addEventListener('mouseup', end); document.addEventListener('touchmove', move, {passive:false}); document.addEventListener('touchend', end); } function move(e){ if(!dragging) return; const clientX = (e.touches ? e.touches[0].clientX : e.clientX); const clientY = (e.touches ? e.touches[0].clientY : e.clientY); const dx = clientX - startX; const dy = clientY - startY; bookingModal.style.transform = `translate(${origLeft + dx}px, ${origTop + dy}px)`; bookingModal.style.position='fixed'; bookingModal.style.left='0'; bookingModal.style.top='0'; } function end(){ dragging=false; document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', end); document.removeEventListener('touchmove', move); document.removeEventListener('touchend', end); } })();
+
+// booking send
+bookingSend.addEventListener('click', ()=>{ const p=products.find(x=>x.id===bookingState.id); if(!p) return; const name=document.getElementById('bookName').value.trim(); const phone=document.getElementById('bookPhone').value.trim(); const loc=document.getElementById('bookLocation').value.trim(); const wa=document.getElementById('bookWa').value; const price = bookingPrice.value.trim() || p.price || ''; const specs = bookingSpecs.value.trim() || p.specs || ''; if(!name||!phone||!loc){ alert('Please fill name, phone and location'); return; } const waIntl = '233' + wa.slice(1); const msg = `Booking Details:%0AProduct: ${encodeURIComponent(p.name)}%0APrice: ${encodeURIComponent(price)}%0ASpecs: ${encodeURIComponent(specs)}%0AName: ${encodeURIComponent(name)}%0ALocation: ${encodeURIComponent(loc)}%0ATel: ${encodeURIComponent(phone)}`; window.open(`https://wa.me/${waIntl}?text=${msg}`, '_blank'); });
+
+// admin unlock
+(function(){ const logo = document.getElementById('logo'); let taps=0, timer=null; logo.addEventListener('click', ()=>{ taps++; clearTimeout(timer); timer=setTimeout(()=>taps=0,1000); if(taps>=5){ taps=0; const pw=prompt('Enter admin password:'); if(pw==='sneaky123'){ adminMode=true; document.getElementById('adminBadge').style.display='block'; document.getElementById('adminArea').style.display='block'; alert('Admin enabled'); } else alert('Wrong password'); } }); window.addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='l'){ const pw=prompt('Admin password:'); if(pw==='sneaky123'){ adminMode=true; document.getElementById('adminBadge').style.display='block'; document.getElementById('adminArea').style.display='block'; alert('Admin enabled'); } } }); })();
+
+// admin save (title/price/specs/images from gallery)
+document.getElementById('saveAdmin').addEventListener('click', ()=>{ if(!adminMode) return alert('Enable admin mode'); const p = products.find(x=>x.id===bookingState.id); if(!p) return; p.name = document.getElementById('adminTitle').value || p.name; p.price = document.getElementById('adminPrice').value || p.price; p.specs = document.getElementById('adminSpecs').value || p.specs; for(let i=0;i<4;i++){ const url = document.getElementById('imgUrl'+i).value.trim(); if(url) p.images[i]=url; const fileInput = document.getElementById('imgFile'+i); if(fileInput && fileInput.files && fileInput.files[0]){ const fr = new FileReader(); fr.onload = (ev)=>{ p.images[i] = ev.target.result; persist(); renderGrid(); openBooking(bookingState.id); }; fr.readAsDataURL(fileInput.files[0]); } } persist(); renderGrid(); document.getElementById('adminArea').style.display='none'; alert('Saved'); });
+
+function persist(){ localStorage.setItem(LS, JSON.stringify(products)); }
+
+// request send
+function sendRequest(){ const name=document.getElementById('reqName').value.trim(); const tel=document.getElementById('reqPhone').value.trim(); const loc=document.getElementById('reqLocation').value.trim(); const text=document.getElementById('reqDescription').value.trim(); const wa=document.getElementById('reqWa').value; if(!text) return alert('Please describe your request'); const waIntl = '233' + wa.slice(1); const msg = `Request:%0AName: ${encodeURIComponent(name)}%0ATel: ${encodeURIComponent(tel)}%0ALocation: ${encodeURIComponent(loc)}%0ARequest: ${encodeURIComponent(text)}`; window.open(`https://wa.me/${waIntl}?text=${msg}`, '_blank'); }
+window.sendRequest = sendRequest;
+</script>
+
+</body>
+</html>
